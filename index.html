@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick Your 23 · Unofficial AFL fan-made team picker</title>
+<meta name="description" content="Unofficial, fan-made. Pick your club's best 23 or your All-Australian team from the updated 2027 AFL lists, then share it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pick Your 23 · Unofficial AFL team picker">
+<meta property="og:description" content="Pick your club's best 23 or your All-Australian side from the updated 2027 lists, then share it.">
+<meta property="og:url" content="https://jackogaming3-design.github.io/pick-your-23/">
+<meta property="og:image" content="https://jackogaming3-design.github.io/pick-your-23/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f6fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="ball" aria-hidden="true"></span><span class="brand-t"><span>Pick Your <b>23</b></span><small>Unofficial · Fan-made</small></span></div>
+  <div class="seg" role="tablist" aria-label="Mode">
+    <button role="tab" data-mode="club" aria-selected="true">Club best 23</button>
+    <button role="tab" data-mode="aa" aria-selected="false">All-Australian</button>
+  </div>
+  <button class="club-btn" id="club-btn" aria-haspopup="dialog"></button>
+</header>
+
+<main class="wrap">
+  <section class="board">
+    <div class="board-head">
+      <span class="board-logo"><img id="board-logo" src="" alt=""></span>
+      <div class="titles"><input id="title" class="title-in" maxlength="40" aria-label="Team name" spellcheck="false"><div class="board-sub" id="board-sub"></div></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="field" id="field"></div>
+    <div class="bench" id="bench"></div>
+    <div class="share-row">
+      <button class="btn big dl" data-act="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download 4K<span class="hide-m">&nbsp;image</span></button>
+      <button class="btn big solid" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share team</button>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" data-act="changes" id="changes-btn">List changes</button>
+      <button class="btn ghost" data-act="link">Copy link</button>
+      <button class="btn ghost" data-act="clear">Clear team</button>
+    </div>
+  </section>
+
+  <aside class="pool" id="pool" aria-label="Players">
+    <div class="pool-head">
+      <div class="pool-title"><span id="pool-title">Players</span><button class="x only-m" data-act="close-pool" aria-label="Close">✕</button></div>
+      <div class="hint" id="hint"></div>
+      <div class="search"><input id="q" type="search" placeholder="Search players" autocomplete="off"><select id="club-filter" aria-label="Club"></select></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <ul class="list" id="list"></ul>
+  </aside>
+</main>
+
+<div class="sheet-bg" id="sheet-bg"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="menu" id="menu" role="menu"></div>
+<div id="toast" role="status"></div>
+<footer class="foot">Lists: 2026 AFL squads updated with the 2026 trade period, free agency, delistings, retirements and drafts. <span id="built"></span> <b>Unofficial fan-made site.</b> Not affiliated with or endorsed by the AFL or any club. Club logos and player photos belong to the AFL and the clubs.</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
