@@ -155,6 +155,8 @@ function pickingCard(slot) {
 }
 
 // ---------- pool ----------
+// Overall rank by 2026 AFL Fantasy average, for All-Australian mode
+PLAYERS.filter((p) => p.v != null).sort((a, b) => b.v - a.v).forEach((p, i) => { p.rk = i + 1; });
 function poolPlayers() {
   const grp = GROUPS.find((g) => g.k === ui.group);
   const q = ui.q.trim().toLowerCase();
@@ -167,7 +169,7 @@ function poolPlayers() {
   const rank = (p) => (pref.length ? (pref.indexOf(p.p) === -1 ? 9 : pref.indexOf(p.p)) : 0);
   ps.sort((a, b) => rank(a) - rank(b) || (ui.mode === 'club'
     ? (a.n ?? 999) - (b.n ?? 999) || a.l.localeCompare(b.l)
-    : a.l.localeCompare(b.l) || a.f.localeCompare(b.f)));
+    : (b.v ?? -1) - (a.v ?? -1) || a.l.localeCompare(b.l) || a.f.localeCompare(b.f))); // All-Australian: best 2026 AFL Fantasy average first
   return { ps, counts };
 }
 function renderPool() {
@@ -177,16 +179,18 @@ function renderPool() {
   const sp = SLOT_POS(ui.mode);
   $('#hint').innerHTML = ui.swap ? `Tap another spot to swap with <b>${sp[ui.swap].lab}</b>`
     : ui.active ? pickingCard(ui.active)
+    : ui.mode === 'aa' ? 'Ranked best-first by 2026 AFL Fantasy average. Tap a player to drop them in, or tap a spot first.'
     : 'Tap a player to drop them in, or tap a spot on the ground first.';
   $('#hint').classList.toggle('picking', !!ui.active && !ui.swap);
   const t = team();
   $('#list').innerHTML = ps.length ? ps.slice(0, 400).map((p) => {
     const s = slotOf(p.id);
     return `<li class="row${s ? ' in' : ''}" data-pid="${esc(p.id)}" draggable="true">
-      ${ui.mode === 'club' ? `<span class="jn">${p.n ?? ''}</span>` : ''}
+      ${ui.mode === 'club' ? `<span class="jn">${p.n ?? ''}</span>` : `<span class="jn rk${p.rk && p.rk <= 10 ? ' top' : ''}" title="Rank by 2026 AFL Fantasy average">${p.rk ?? '–'}</span>`}
       ${avatar(p)}
       <div class="who"><div class="n1">${ui.mode === 'aa' ? logo(p.c, 'xs') : ''}${esc(p.f)} ${esc(p.l)}${t.cap === p.id ? ' <small>(c)</small>' : t.vc === p.id ? ' <small>(vc)</small>' : ''}</div>
       <div class="n2">${tagHTML(p)}${esc(meta(p))}</div></div>
+      ${ui.mode === 'aa' && !s ? `<span class="fa">${p.v != null ? `<b>${p.v.toFixed(1)}</b><small>avg</small>` : '<small>No 2026<br>games</small>'}</span>` : ''}
       ${s ? `<span class="picked">${sp[s].lab}</span>` : ''}
     </li>`;
   }).join('') + (ps.length > 400 ? `<li class="empty-list">Showing 400 of ${ps.length}. Search or filter to narrow it down.</li>` : '')

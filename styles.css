@@ -245,3 +245,10 @@ button{cursor:pointer}
 @media (max-width:860px){ .hide-m{display:none} }
 .link-out{width:100%;font:500 14px Inter,system-ui,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}
 .link-out:focus{outline:2px solid var(--c1);outline-offset:1px}
+
+/* All-Australian ranking */
+.jn.rk{font-size:13px;color:var(--muted)}
+.jn.rk.top{color:var(--c1)}
+.fa{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;margin-left:auto;padding-left:6px;text-align:right}
+.fa b{font:800 17px/1 'Barlow Condensed',sans-serif;color:var(--text)}
+.fa small{font-size:10.5px;color:var(--muted);letter-spacing:.3px}
